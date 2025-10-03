@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRIMORIO</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /*
+         * Aquí puedes definir tus fuentes locales. (Rutas deben ser válidas)
+         */
+        @font-face {
+            font-family: 'UnfinishedScreamRegular';
+            /* NO MODIFICAR */
+            src: url('./multimedia/UnfinishedScreamRegular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'TIMESS__';
+            /* NO MODIFICAR */
+            src: url('./multimedia/TIMESS__.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* Paleta de Colores para Modo Oscuro */
+        :root {
+            --color-principal-negro: #0D0D0D;
+            --color-acento-rojo: #730F06;
+            --color-acento-dorado: #BF8A49;
+            --color-borde-oscuro: #262811;
+            --color-texto-claro: #FFFFFF;
+            /* Blanco puro para mejor contraste en dark mode */
+            --color-fondo-seccion: #1a1a1a;
+            --color-sombra: #400601;
+            --color-header-bg: rgba(13, 13, 13, 0.95);
+            /* Opacidad más alta para el header */
+            --color-cta-vino: #400601;
+            --color-acento-verde: #4D5923;
+        }
+
+        /* Paleta de Colores para Modo Claro - Mejor Contraste */
+        body.light-mode {
+            --color-principal-negro: #FFFFFF;
+            /* Fondo principal blanco */
+            --color-acento-rojo: #C62828;
+            /* Rojo más intenso para legibilidad */
+            --color-acento-dorado: #8D6E63;
+            /* Marrón/dorado más oscuro para contraste */
+            --color-borde-oscuro: #E0E0E0;
+            /* Borde gris claro */
+            --color-texto-claro: #333333;
+            /* Texto de párrafo gris oscuro */
+            --color-fondo-seccion: #F8F8F8;
+            /* Fondo de sección casi blanco */
+            --color-sombra: #BDBDBD;
+            /* Sombra más clara */
+            --color-header-bg: rgba(255, 255, 255, 0.95);
+            /* Header blanco semi-transparente */
+            --color-cta-vino: #AF4035;
+            /* Tono más oscuro de rojo para hover */
+            --color-acento-verde: #6B7A50;
+            /* Verde más oscuro */
+        }
+
+        /* Estilos base de la página con el nuevo tema */
+        body {
+            font-family: 'TIMESS__', sans-serif;
+            background-color: var(--color-principal-negro);
+            color: var(--color-texto-claro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            font-size: 18px;
+            background-image:
+                linear-gradient(var(--color-principal-negro), var(--color-principal-negro)),
+                url('./multimedia/Gemini_Generated_Image_nqfgpdnqfgpdnqfg-removebg-preview (2).png');
+            background-repeat: no-repeat, repeat;
+            background-size: cover;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Estilos del Header */
+        header {
+            background-color: var(--color-header-bg);
+            padding: 20px 0; /* Ajustado el padding para el header */
+            position: sticky; /* Importante para que el header se quede fijo */
+            top: 0;
+            /* Asegura que el header esté por encima de otros elementos */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-bottom: 2px solid var(--color-acento-rojo);
+            /* Eliminar transition para asegurar que no haya movimientos indeseados */
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0 20px;
+            flex-wrap: wrap; /* Añadido para responsividad */
+            min-height: 100px; /* Altura mínima ajustada para el logo más grande */
+            /* Eliminar transition para asegurar que no haya movimientos indeseados */
+        }
+
+        /* Estilos del Logo en el Header */
+        .logo {
+            width: 320px; /* Aumentado el ancho del logo */
+            height: 90px; /* Aumentada la altura del logo */
+            display: block;
+            padding: 0;
+            margin-right: 20px;
+            flex-shrink: 0; /* Evita que el logo se encoja */
+        }
+
+        .logo img {
+            width: 100%;
+            height: 150%;
+            object-fit: contain; /* Ajusta la imagen al tamaño del contenedor sin distorsionarla */
+        }
+
+        nav {
+            flex-grow: 1; /* Permite que la navegación ocupe el espacio restante */
+            margin: 0 20px;
+            display: flex; /* Para centrar los ítems si la lista de ul no ocupa todo el ancho */
+            justify-content: flex-end; /* Alinea los ítems a la derecha */
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center; /* Centra verticalmente los elementos de la lista */
+            gap: 15px; /* Espacio entre enlaces (reducido ligeramente) */
+            flex-wrap: wrap;
+            justify-content: flex-end; /* Alinea los ítems de la lista a la derecha */
+        }
+
+        nav a {
+            color: var(--color-texto-claro);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1em; /* Reducido un poco el tamaño de fuente para que quepan */
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            white-space: nowrap; /* Evita que los enlaces se rompan en varias líneas */
+        }
+
+        nav a:hover {
+            color: var(--color-acento-rojo);
+            text-shadow: 0 0 8px var(--color-acento-rojo);
+        }
+
+        .mode-toggle {
+            background-color: var(--color-acento-rojo);
+            color: var(--color-texto-claro);
+            border: none;
+            padding: 8px 12px; /* Padding ajustado para que quepa */
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'TIMESS__', sans-serif;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+            font-size: 0.9em; /* Ajustado el tamaño de fuente */
+            margin-left: 10px; /* Pequeño margen a la izquierda para separarlo del último enlace */
+        }
+
+        .mode-toggle:hover {
+            background-color: var(--color-cta-vino);
+        }
+
+        /* Estilos generales de secciones */
+        section {
+            padding: 60px 20px;
+            margin-bottom: 30px;
+            background-color: var(--color-fondo-seccion);
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-borde-oscuro);
+            transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+        }
+
+        .section-title {
+            font-family: 'UnfinishedScreamRegular', cursive;
+            font-size: 3em;
+            color: var(--color-acento-dorado);
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 5px var(--color-sombra);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-acento-rojo);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-family: 'UnfinishedScreamRegular', cursive;
+            color: var(--color-acento-rojo);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            transition: color 0.5s ease;
+        }
+
+        p {
+            margin-bottom: 1em;
+            color: var(--color-texto-claro);
+            transition: color 0.5s ease;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-acento-rojo);
+            color: var(--color-texto-claro);
+            font-family: 'UnfinishedScreamRegular', cursive;
+            font-size: 1.2em;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 3px 3px 8px var(--color-sombra);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-cta-vino);
+            transform: translateY(-2px);
+            box-shadow: 5px 5px 12px var(--color-sombra);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('./multimedia/fondo.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--color-principal-negro);
+            position: relative;
+            padding: 20px;
+            border: none;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7) 30%, rgba(0, 0, 0, 0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h2 {
+            font-family: 'UnfinishedScreamRegular', cursive;
+            font-size: 4em;
+            margin-bottom: 15px;
+            color: var(--color-acento-dorado);
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: var(--color-texto-claro);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* About Us Section */
+        .about-details-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .about-details-section>div {
+            padding: 30px;
+            background-color: var(--color-fondo-seccion);
+            border-radius: 10px;
+            border: 1px solid var(--color-borde-oscuro);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.5s ease, border-color 0.5s ease, transform 0.3s ease;
+            text-align: center;
+        }
+
+        .about-details-section>div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- CENTRADO CORREGIDO PARA "AÑO DE CREACIÓN" --- */
+        .about-details-section>div:last-child {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin: 0 auto;
+            max-width: 500px;
+        }
+
+        .about-details-section>div:last-child p {
+            max-width: 350px;
+            margin: 0 auto;
+        }
+        /* --- FIN: CENTRADO CORREGIDO PARA "AÑO DE CREACIÓN" --- */
+
+        .about-details-section h3 {
+            color: var(--color-acento-rojo);
+            border-bottom: 1px dashed var(--color-acento-dorado);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .about-details-section p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: justify;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        /* --- Estilos para las Tarjetas Flip (Equipo y Personajes) --- */
+        .team-members-container,
+        .characters-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .team-member-card,
+        .character-card {
+            perspective: 1000px;
+            height: 350px;
+            width: 250px;
+            padding: 0;
+            background: none;
+            box-shadow: none;
+            border: none;
+            transition: none;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .team-member-card:hover .card-inner,
+        .character-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-borde-oscuro);
+            background-color: var(--color-fondo-seccion);
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-back {
+            background-color: var(--color-acento-rojo);
+            color: var(--color-texto-claro);
+            transform: rotateY(180deg);
+            justify-content: center;
+            padding: 30px;
+            text-align: left;
+        }
+
+        .card-back h3 {
+            color: var(--color-acento-dorado);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-shadow: none;
+            border-bottom: 1px solid var(--color-acento-dorado);
+            padding-bottom: 5px;
+            text-align: center;
+        }
+
+        .team-member-image,
+        .character-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 5px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--color-acento-verde);
+        }
+
+        .team-member-image {
+            border: 3px solid var(--color-acento-rojo);
+        }
+
+        .character-image {
+            border: 3px solid var(--color-acento-dorado);
+        }
+
+        .team-member-image img,
+        .character-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        .team-member-name,
+        .character-name {
+            font-size: 1.4em;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .character-card .cta-button {
+            margin-top: 10px;
+        }
+
+        /* --- Fin de Estilos Flip --- */
+
+
+        /* Section: Explora el Museo */
+        .comic-interactive-placeholder {
+            width: 100%;
+            height: 450px;
+            background-color: var(--color-principal-negro);
+            border: 3px solid var(--color-acento-rojo);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-texto-claro);
+            font-family: 'UnfinishedScreamRegular', cursive;
+            font-size: 2em;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 15px rgba(var(--color-acento-rojo), 0.5);
+            transition: background-color 0.5s ease, border-color 0.5s ease;
+        }
+
+        .comic-interactive-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* Más allá del Grimorio (Vitrina dinámica de libros/cómics destacados) */
+        .book-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .book-card {
+            background-color: var(--color-fondo-seccion);
+            border: 1px solid var(--color-borde-oscuro);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.5s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .book-card-image {
+            width: 100%;
+            height: 250px;
+            background-color: var(--color-acento-verde);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-texto-claro);
+            font-size: 0.9em;
+            border: 2px solid var(--color-acento-dorado);
+            overflow: hidden;
+        }
+
+        .book-card-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-principal-negro);
+            color: var(--color-texto-claro);
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid var(--color-acento-rojo);
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Estilos para el logo del footer */
+        .footer-logo {
+            display: inline-block; /* Permite controlar el tamaño del contenedor */
+            margin-bottom: 20px;
+            line-height: 0; /* Elimina espacio extra si es un enlace de texto */
+        }
+
+        .footer-logo img {
+            width: 220px; /* Tamaño más grande del logo en el footer */
+            height: auto;
+            object-fit: contain;
+            filter: brightness(0.8) sepia(0.5) hue-rotate(340deg) saturate(2); /* Efecto para que se integre con el tema oscuro */
+            transition: filter 0.3s ease;
+        }
+
+        body.light-mode .footer-logo img {
+            filter: none; /* Elimina el filtro en modo claro para que se vea normal */
+        }
+
+
+        .footer-social-icons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .footer-social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: transparent;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .footer-social-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-social-icon:hover {
+            background-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .footer-social-icon:hover img {
+            transform: scale(1.1);
+        }
+
+        .footer-quote {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.05em;
+            color: var(--color-texto-claro);
+            opacity: 0.9;
+        }
+
+        .footer-copy {
+            margin-top: 20px;
+            font-size: 0.85em;
+            color: var(--color-texto-claro);
+            opacity: 0.7;
+        }
+
+        /* --- MEDIA QUERIES PARA RESPONSIVIDAD (Mobile-First) --- */
+
+        /* Extra Small devices (phones, 600px and down) - Estilos base */
+        body {
+            font-size: 16px;
+        }
+
+        .main-container {
+            padding: 10px;
+        }
+
+        .header-content {
+            flex-direction: column;
+            gap: 10px;
+            padding: 0 10px;
+            min-height: auto; /* Permite que se ajuste en móvil */
+        }
+
+        .logo {
+            width: 180px; /* Tamaño del logo en móvil */
+            height: 50px;
+            margin-bottom: 10px;
+            margin-right: 0;
+        }
+
+        nav {
+            width: 100%;
+            margin: 0;
+            justify-content: center; /* Centra la navegación en móvil */
+            order: 2; /* Para que la navegación quede debajo del logo y el botón */
+        }
+
+        nav ul {
+            justify-content: center;
+            gap: 10px; /* Ajuste para móvil */
+        }
+
+        nav a {
+            font-size: 0.85em; /* Ajuste para caber en móvil */
+        }
+        
+        .mode-toggle {
+            width: auto; /* Ancho automático para que el botón no sea 100% en móvil si no es necesario */
+            max-width: 150px; /* Limita un poco el ancho en móvil */
+            padding: 6px 10px;
+            font-size: 0.8em;
+            margin-left: 0; /* Sin margen extra en móvil */
+            margin-top: 5px; /* Espacio si los items se envuelven */
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+        }
+
+        section {
+            padding: 30px 15px;
+            margin-bottom: 20px;
+        }
+
+        .hero {
+            min-height: 450px;
+            padding: 15px;
+        }
+
+        .hero h2 {
+            font-size: 2.5em;
+        }
+
+        .hero p {
+            font-size: 1em;
+        }
+
+        /* About Details - Default will be 1 column on small screens due to minmax(300px, 1fr) being too large */
+        .about-details-section {
+            gap: 20px;
+            grid-template-columns: 1fr; /* Fuerza 1 columna en móviles */
+        }
+
+        /* Asegura que Año de Creación sigue ocupando todo el ancho y centrado */
+        .about-details-section>div:last-child {
+            max-width: 100%; /* Permite que la tarjeta se extienda más en móviles si el grid lo permite */
+        }
+
+
+        .team-member-card,
+        .character-card {
+            width: 100%;
+            max-width: 280px; /* Limita el ancho en pantallas pequeñas */
+            height: 320px;
+        }
+
+        .comic-interactive-placeholder {
+            height: 300px;
+            font-size: 1.5em;
+        }
+
+        .book-showcase-grid {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card-image {
+            height: 200px;
+        }
+
+        footer {
+            padding: 20px 15px;
+        }
+
+        .footer-links {
+                flex-direction: column;
+            gap: 10px;
+        }
+        .footer-logo img {
+            width: 160px; /* Ajuste del logo del footer para móvil */
+        }
+
+
+        /* Small devices (tablets, 600px and up) */
+        @media (min-width: 600px) {
+            body {
+                font-size: 17px;
+            }
+
+            .main-container {
+                padding: 15px;
+            }
+
+            .header-content {
+                
+                justify-content: space-between;
+                align-items: center;
+                gap: 20px;
+                padding: 0 20px;
+                min-height: 80px; /* Ajuste de altura mínima */
+            }
+
+            .logo {
+                width: 220px; /* Tamaño del logo en tablet */
+                height: 65px; /* Ajuste de altura */
+                margin-bottom: 0;
+                margin-right: 20px;
+            }
+
+            nav {
+                width: auto;
+                order: initial; /* Vuelve al orden normal */
+                justify-content: flex-start;
+            }
+
+            nav ul {
+                justify-content: flex-start;
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 0.95em;
+            }
+
+            .mode-toggle {
+                width: auto;
+                margin-left: 10px; /* Margen para separarlo del último enlace */
+                margin-top: 0;
+            }
+
+            .section-title {
+                font-size: 2.8em;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero h2 {
+                font-size: 3.5em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .about-details-section {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                /* Permite 2 columnas */
+            }
+
+            .team-member-card,
+            .character-card {
+                width: 220px;
+                height: 300px;
+            }
+
+            .book-showcase-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+
+            .book-card-image {
+                height: 220px;
+            }
+
+            .footer-logo img {
+                width: 180px; /* Ajuste del logo del footer para tablet */
+            }
+        }
+
+        /* Medium devices (desktops, 900px and up) */
+        @media (min-width: 900px) {
+            body {
+                font-size: 18px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 3em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .hero {
+                min-height: 700px;
+            }
+
+            .hero h2 {
+                font-size: 4em;
+            }
+
+            /* LOGO GRANDE EN ESCRITORIO */
+            .logo {
+                width: 320px; /* Ancho del logo para escritorio */
+                height: 90px; /* Altura del logo para escritorio */
+            }
+
+            nav a {
+                font-size: 1em; /* Ajustado el tamaño de fuente para caber con el botón */
+            }
+
+            .header-content {
+                min-height: 100px; /* Altura mínima para el header de escritorio */
+            }
+
+            .about-details-section {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                /* Vuelve a 3 columnas si hay espacio */
+            }
+
+            .team-member-card,
+            .character-card {
+                width: 250px;
+                height: 350px;
+            }
+
+            .comic-interactive-placeholder {
+                height: 450px;
+                font-size: 2em;
+            }
+
+            .book-showcase-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .book-card-image {
+                height: 250px;
+            }
+
+            .footer-links {
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            .footer-logo img {
+                width: 220px; /* Tamaño del logo del footer en escritorio para que sea grande */
+            }
+        }
+
+        /* Large devices (large desktops, 1200px and up) */
+        @media (min-width: 1200px) {
+            .header-content {
+                min-height: 110px; /* Un poco más de altura para pantallas muy grandes si se desea */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#inicio" class="logo">
+                <img src="./multimedia/LOGO_GRIMORIO_page-0001-removebg-preview.png" alt="Grimorio Logo">
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#explora-museo">Explora el Museo</a></li>
+                    <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                    <li><a href="#equipo">Nuestro Equipo</a></li>
+                    <li><a href="#personajes">Personajes</a></li>
+                    <li><a href="#recomendaciones">Recomendaciones</a></li>
+                    <li><button class="mode-toggle" id="modeToggle">Modo Claro</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section id="inicio" class="hero" data-aos="fade-up">
+            <div class="hero-content">
+                <h2>Tu próxima lectura te espera… ¿te atreves a entrar?</h2>
+                <p>Descubre historias inmersivas de terror y fantasía que te harán cuestionar la realidad.</p>
+            </div>
+        </section>
+
+        <section id="sobre-nosotros" data-aos="fade-up" data-aos-delay="200">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 50px auto; font-size: 1.1em;">Grimorio
+                surge como una respuesta a las problemáticas que enfrentan los jóvenes con la lectura tradicional. No
+                es una simple adaptación visual de "El Horror del Museo" de Lovecraft, sino una reinterpretación
+                interactiva, estética y emocional que conecta con la forma en que los adolescentes de hoy consumen
+                historias y se emocionan.</p>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 50px auto; font-size: 1.1em;">Nuestro
+                objetivo es fomentar la conexión emocional y visual con la lectura a través de experiencias digitales
+                inmersivas. Revalorizamos géneros como el terror y la fantasía, demostrando que leer puede ser una
+                experiencia oscura, bella y profundamente emocionante.</p>
+            <div style="text-align: center;">
+                <button class="cta-button">Conocer más</button>
+            </div>
+
+            <div class="about-details-section">
+                <div data-aos="fade-right">
+                    <h3>Misión</h3>
+                    <p>Crear experiencias digitales interactivas que despierten el interés de los jóvenes por la lectura, integrando elementos visuales, sonoros y narrativos que conecten con sus emociones, sus gustos y su forma de expresarse.</p>
+                </div>
+                <div data-aos="fade-left">
+                    <h3>Visión</h3>
+                    <p>Convertirnos en una plataforma referente de lectura alternativa en Latinoamérica, donde la literatura clásica y contemporánea pueda reimaginarse en formatos inmersivos que acompañen a las nuevas generaciones en su descubrimiento del placer por leer.</p>
+                </div>
+                <div data-aos="fade-right" data-aos-delay="100">
+                    <h3>Propósito</h3>
+                    <p>El propósito central es fomentar la lectura digital inmersiva, es decir, llevar a los jóvenes más allá del simple acto de leer un texto. Queremos que se sientan parte de la historia, que interactúen con ella, que la vivan como si fuese un cómic, un videojuego o una narrativa transmedia. La meta es romper la distancia entre lector y libro, para que cada página sea una puerta hacia lo desconocido, lo emocionante y lo memorable.</p>
+                </div>
+                <div data-aos="fade-left" data-aos-delay="100">
+                    <h3>Historia</h3>
+                    <p>La historia de este proyecto comienza con un diagnóstico claro: los jóvenes en Colombia y en gran parte de Latinoamérica leen menos y cada vez se sienten menos identificados con las lecturas obligatorias escolares. Durante la investigación, se evidenció que la mayoría considera que los libros impuestos en clase son “aburridos”, “difíciles” o “lejanos a sus intereses”.
+ Frente a esto, surgió la idea de rescatar la lectura desde sus propios gustos, tomando géneros como el terror, la fantasía y la ciencia ficción, altamente consumidos en internet a través de creepypastas, videojuegos y series. Así, el proyecto une ese interés natural con el universo literario, proponiendo una experiencia que ya no es solo “leer”, sino explorar, descubrir y sentir.
+
+</p>
+                </div>
+                <div data-aos="fade-right" data-aos-delay="200">
+                    <h3>Inspiración</h3>
+                    <p>Este proyecto nace de la obra El Horror del Museo (1933), escrita por H.P. Lovecraft junto con Hazel Heald. Más allá de ser un cuento clásico de terror, esta obra representa un viaje hacia lo desconocido, donde lo prohibido y lo reprimido cobra vida. Su atmósfera oscura, los personajes enigmáticos y el vínculo con lo fantástico nos inspiran a trasladar la lectura tradicional hacia una experiencia interactiva y digital, donde los jóvenes no solo lean, sino que sientan. Así, el museo del cuento se convierte en una metáfora: cada libro, un espacio donde lo oculto puede revelarse.</p>
+                </div>
+                <div data-aos="fade-left" data-aos-delay="200">
+                    <h3>Importancia de la Lectura</h3>
+                    <p>Esto muestra un problema claro: los formatos tradicionales no están conectando con las nuevas generaciones. Por eso, el proyecto cobra relevancia al proponer una alternativa que usa su mismo lenguaje (interactivo, visual, comunitario) para transformar la lectura en algo emocionante.
+La lectura es más que un hábito académico: es una herramienta de pensamiento crítico, empatía y creatividad. En un mundo saturado de imágenes rápidas, leer con emoción y sentido crítico es un acto revolucionario. Este proyecto quiere ser la chispa que encienda ese interés.
+</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <h3>Año de Creación</h3>
+                    <p>El proyecto fue concebido y desarrollado en 2025, como respuesta a la necesidad creciente de transformar los hábitos de lectura en jóvenes. Surge en un contexto donde las pantallas dominan el aprendizaje y el entretenimiento, y donde los libros impresos pierden fuerza frente a contenidos breves y visuales. Nuestro reto fue aprovechar ese mismo ecosistema digital para darle un giro positivo: hacer de la lectura una experiencia viva, interactiva y atractiva.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="equipo" style="margin-top: 80px;" data-aos="fade-up">Nuestro Equipo</h2>
+            <div class="team-members-container">
+                <div class="team-member-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="team-member-image">
+                                <img src="./multimedia/amaya.png" alt="Foto de Integrante 1">
+                            </div>
+                            <p class="team-member-name">Sofia Amaya Reyes</p>
+                            <p class="team-member-role">Diseñadora Principal</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Sofia Amaya</h3>
+                            <p>Experta en arte gótico y diseño UI/UX. Crea la identidad visual y la experiencia de usuario inmersiva de Grimorio.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="team-member-image">
+                                <img src="./multimedia/karol.png" alt="Foto de Integrante 2">
+                            </div>
+                            <p class="team-member-name">Karol Dahiana Usuga Arango</p>
+                            <p class="team-member-role">Desarrollador Líder</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Karol Dahiana Usuga</h3>
+                            <p>Arquitecto de la interactividad. Es el encargado de dar vida al cómic y asegurar una experiencia fluida en todas las plataformas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="team-member-image">
+                                <img src="./multimedia/yami .png" alt="Foto de Integrante 3">
+                            </div>
+                            <p class="team-member-name">Yamile Arias Perez </p>
+                            <p class="team-member-role">Artista Conceptual</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Yamile Arias</h3>
+                            <p>Su visión oscura da forma a los personajes y escenarios. Cada trazo profundiza en el terror cósmico de nuestras historias.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="explora-museo" data-aos="fade-up">
+            <h2 class="section-title">Explora el Museo (Cómic Interactivo)</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1em;">Este es el
+                corazón de Grimorio. Nuestro cómic interactivo "El Horror del Museo" te sumerge en una narrativa
+                donde tus decisiones afectan el desarrollo de la historia. ¿Te atreves a adentrarte en lo
+                desconocido y enfrentar los horrores que te esperan?</p>
+            <div class="comic-interactive-placeholder" data-aos="zoom-in" data-aos-delay="200">
+                <img src="./multimedia/comic.png" alt="Portada del Cómic Interactivo">
+            </div>
+            <div style="text-align: center;">
+                <a href="#" class="cta-button">Empezar a Leer</a>
+            </div>
+        </section>
+
+        <section id="personajes" data-aos="fade-up">
+            <h2 class="section-title">Conoce a los Personajes</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1em;">Descubre el
+                trasfondo, las motivaciones y los secretos ocultos de los intrigantes personajes que habitan nuestras
+                historias. Sus destinos están entrelazados con los misterios más profundos de Grimorio.</p>
+            <div class="characters-container">
+                <div class="character-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="character-image">
+                                <img src="./multimedia/Retrato de Stephen .png" alt="Foto de Personaje A">
+                            </div>
+                            <p class="character-name">Stephen Jones</p>
+                            <a href="#" class="cta-button">Ver más</a>
+                        </div>
+                        <div class="card-back">
+                            <h3>Stephen Jones</h3>
+                            <p>Un hombre racional y culto que no cree en lo sobrenatural… hasta que el museo le demuestra lo contrario.</p>
+                            <a href="#" class="cta-button" style="margin-top: auto;">Leer Historia</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="character-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="character-image">
+                                <img src="./multimedia/rogers.png" alt="Foto de Personaje B">
+                            </div>
+                            <p class="character-name">George Rogers</p>
+                            <a href="#" class="cta-button">Ver más</a>
+                        </div>
+                        <div class="card-back">
+                            <h3>George Rogers</h3>
+                            <p>Dueño del museo de cera. Fascinado desde niño por embalsamar y preservar, su pasión roza lo macabro.</p>
+                            <a href="#" class="cta-button" style="margin-top: auto;">Leer Historia</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="character-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="character-image">
+                                <img src="./multimedia/orabona.png" alt="Foto de Personaje C">
+                            </div>
+                            <p class="character-name">Orabona</p>
+                            <a href="#" class="cta-button">Ver más</a>
+                        </div>
+                        <div class="card-back">
+                            <h3>Orabona</h3>
+                            <p>El socio silencioso de Rogers. Misterioso y enigmático, siempre parece saber más de lo que muestra.</p>
+                            <a href="#" class="cta-button" style="margin-top: auto;">Leer Historia</a>
+                        </div>
+                    </div>
+                </div>
+
+                  <div class="character-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="character-image">
+                                <img src="./multimedia/moustro.jpg" alt="Foto de Personaje C">
+                            </div>
+                            <p class="character-name">Cthulhu</p>
+                            <a href="#" class="cta-button">Ver más</a>
+                        </div>
+                        <div class="card-back">
+                            <h3>Cthulhu</h3>
+                            <p> Un ser informe y tentacular. El verdadero secreto del museo… y la prueba de que algunos horrores no deberían existir.</p>
+                            <a href="#" class="cta-button" style="margin-top: auto;">Leer Historia</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="recomendaciones" data-aos="fade-up">
+            <h2 class="section-title">Más allá del Grimorio</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1em;">Si te
+                quedaste con ganas de seguir descubriendo más historias escalofriantes, no te detengas aquí. Hay un
+                sinfín de libros y cómics terroríficos que esperan sorprenderte con sus misterios, suspenso y
+                emociones intensas. Sigue explorando y adéntrate en nuevas recomendaciones que te harán sentir que cada
+                página es un viaje hacia lo desconocido. ¡Atrévete a descubrirlos!</p>
+            <div style="text-align: center;">
+                <a href="#" class="cta-button">Ver recomendaciones de libros</a>
+            </div>
+            <div class="book-showcase-grid">
+                <div class="book-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="book-card-image">
+                        <img src="./multimedia/portada 1 libro.jpg" alt="Portada de libro 1">
+                    </div>
+                    
+                </div>
+                <div class="book-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="book-card-image">
+                        <img src="./multimedia/portada libro 2.jpg" alt="Portada de libro 2">
+                    </div>
+                  
+                </div>
+                <div class="book-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="book-card-image">
+                        <img src="./multimedia/portada libro 3.jpg" alt="Portada de libro 3">
+                    </div>
+                  
+                </div>
+                <div class="book-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="book-card-image">
+                        <img src="./multimedia/portada libro 4.jpg" alt="Portada de libro 4">
+                    </div>
+                  
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="footer-logo">
+            <div class="footer-links">
+                <a href="#">Política de privacidad y manejo de datos</a>
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Aviso de Cookies</a>
+            </div>
+            <div class="footer-social-icons">
+                <a href="#" class="footer-social-icon">
+                    <img src="./multimedia/insta-removebg-preview.png" alt="Instagram">
+                </a>
+                <a href="#" class="footer-social-icon">
+                    <img src="./multimedia/tiktok-removebg-preview.png" alt="Twitter/X">
+                </a>
+                <a href="#" class="footer-social-icon">
+                    <img src="./multimedia/face-removebg-preview.png" alt="YouTube">
+                </a>
+            </div>
+            <p class="footer-quote">
+                "La emoción más antigua y más fuerte de la humanidad, es el miedo; y el tipo de miedo más antiguo y más
+                fuerte es el miedo a lo desconocido." <br>- H.P. Lovecraft
+            </p>
+            <p class="footer-copy">
+                Derechos reservados © 2025 Grimorio.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modeToggle = document.getElementById('modeToggle');
+            const body = document.body;
+
+            // Cargar el modo guardado o establecer el modo oscuro por defecto
+            const savedMode = localStorage.getItem('themeMode');
+            if (savedMode === 'light') {
+                body.classList.add('light-mode');
+                modeToggle.textContent = 'Modo Oscuro';
+            } else {
+                // Por defecto es dark mode si no hay nada guardado o es 'dark'
+                modeToggle.textContent = 'Modo Claro';
+            }
+
+            modeToggle.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                if (body.classList.contains('light-mode')) {
+                    modeToggle.textContent = 'Modo Oscuro';
+                    localStorage.setItem('themeMode', 'light');
+                } else {
+                    modeToggle.textContent = 'Modo Claro';
+                    localStorage.setItem('themeMode', 'dark');
+                }
+            });
+
+            // Función para el desplazamiento suave (smooth scroll)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        // Calcula la posición teniendo en cuenta la altura del header sticky
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
